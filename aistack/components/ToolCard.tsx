@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Stars } from './Stars'
 import { Badge } from './Badge'
+import { FavoriteButton } from './FavoriteButton'
 import type { Tool } from '@/lib/content'
 
 const EMOJI: Record<string, string> = {
@@ -34,7 +35,10 @@ export function ToolCard({ tool }: { tool: Tool }) {
           >
             {EMOJI[tool.category] ?? '🤖'}
           </div>
-          <Badge color={badgeColor} small>{tool.badge}</Badge>
+          <div className="flex items-center gap-2">
+            <FavoriteButton slug={tool.slug} />
+            <Badge color={badgeColor} small>{tool.badge}</Badge>
+          </div>
         </div>
 
         <h3 className="mb-1 font-sora text-base font-bold text-ink group-hover:text-accent">
